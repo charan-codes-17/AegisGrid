@@ -101,8 +101,8 @@
   "latency": {
     "note": "single-session scoring latency; varies by machine; not gateway throughput",
     "sessions": 300,
-    "mean_ms": 59.61134033301884,
-    "median_ms": 57.56605000351556
+    "mean_ms": 55.73966566706076,
+    "median_ms": 54.84219999925699
   },
   "figures": [
     "results/figures/risk_score_histogram.png",
