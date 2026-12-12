@@ -1,0 +1,8 @@
+# AegisGrid AI - simulation study (HackZ'26 Round 1, Team Sentinels)
+# Versions verified on Python 3.14 (Windows, x86-64):
+#   python -m pip install -r requirements.txt
+numpy==2.5.2
+pandas==3.0.5
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pytest==9.2.0
