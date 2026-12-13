@@ -152,5 +152,5 @@ is much quicker per session).
 
 The current report's figures were updated to match this code's output.
 Earlier draft targets are kept above for transparency. The generator
-distributions and the two knobs above were tuned until one deterministic run
-reproduced the current report; the reported metrics are that run's output.
+distributions and the two settings above were chosen by us and tuned towards the
+earlier draft's targets. The current report states this code's actual output.
