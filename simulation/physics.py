@@ -91,7 +91,7 @@ def spoofing_sweep(
 
 
 def simulate_array_day(rng: np.random.Generator | None = None) -> pd.DataFrame:
-    """72 x 15 min day for one array with a hidden drop (30-47) and surge (52-59)."""
+    """72 x 10 min day for one array with a hidden drop (30-47) and surge (52-59)."""
     if rng is None:
         rng = np.random.default_rng(config.SEED + 1)
     steps = np.arange(config.DAY_STEPS)

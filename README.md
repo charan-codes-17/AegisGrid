@@ -61,11 +61,13 @@ All numbers below are from the **synthetic held-out test set (300 sessions:
 | Low-and-slow attacks caught | 52.9% (18 / 34) |
 | Isolation Forest (diagnostic) | recall 77.5% · false alarms 1.7% · precision 96.9% |
 | Physics: honest false alarms | 0.015% (3 / 20,000) at the 8% threshold |
-| Physics: spoofing detected | 10% → 84.4% · 15% → 100% |
-| Random Forest scoring latency | ~56 ms per session on the verification machine |
+| Physics: spoofing detected | 10% → 84.4% · 15% → 99.99% |
+| Random Forest scoring latency | about 7–56 ms per session, depending on the machine |
 
-How these compare to the report's targets — and every remaining difference — is
-documented in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+These match the current Round 1 report
+(`docs/AegisGrid_AI_Round1_Submission.pdf`). The generator settings and the
+synthetic-data disclosure are documented in
+[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
 ## Repository layout
 
@@ -77,7 +79,7 @@ AegisGrid/
 ├── docs/
 │   ├── AegisGrid_AI_Round1_Submission.pdf   # the Round 1 report (source of truth)
 │   ├── architecture.md                      # planned services (NOT implemented)
-│   └── REPRODUCIBILITY.md                   # generator choices + differences vs report
+│   └── REPRODUCIBILITY.md                   # generator choices + provenance
 ├── simulation/
 │   ├── aegisgrid_sim.py      # entry point: runs the whole study
 │   ├── config.py             # every constant + the chosen data distributions
@@ -127,13 +129,13 @@ AegisGrid/
 
 1. **All data is synthetic**, so metrics are optimistic; real traffic will score
    lower.
-2. **Low-and-slow attacks are the hard case** — only ~50% are caught (small
-   sample: 17–18 of 34).
+2. **Low-and-slow attacks are the hard case** — only ~53% are caught (small
+   sample: 18 of 34).
 3. The **physics check is unreliable below ~15% deviation**; a deviation near 8%
    blends into meter noise, and an attacker who also falsifies irradiance could
    evade it. A pilot would cross-check neighbouring arrays.
 4. The physics detector **shares the generator's model and noise**, so the
-   0.005–0.015% false-alarm rate is a best case.
+   0.015% false-alarm rate is a best case.
 5. The **cyber and physics models are evaluated separately**; the combined
    control-command + physics rule is defined but untested.
 6. The **Isolation Forest does not drive decisions**.

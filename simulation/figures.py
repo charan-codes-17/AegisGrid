@@ -78,7 +78,7 @@ def plot_array_day(day) -> Path:
     ax2.plot(day["step"], day["rho"] * 100, color="#553c9a", label="residual rho (%)")
     ax2.axhline(config.RHO_THRESHOLD * 100, color="black", linestyle="--", linewidth=1.2,
                 label=f"threshold ({config.RHO_THRESHOLD * 100:.0f}%)")
-    ax2.set_xlabel("15-minute step")
+    ax2.set_xlabel("10-minute step (06:00 to 18:00)")
     ax2.set_ylabel("residual rho (%)")
     ax2.legend(fontsize=8)
     fig.tight_layout()

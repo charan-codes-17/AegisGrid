@@ -64,9 +64,9 @@ SPOOF_LEVELS = [0.02, 0.04, 0.06, 0.08, 0.10, 0.15, 0.20, 0.30, 0.50]
 # --------------------------------------------------------------------------- #
 # Simulated array day (SPEC section 4)
 # --------------------------------------------------------------------------- #
-DAY_STEPS = 72               # 72 x 15 min = 18 h
-DAY_STEP_MINUTES = 15
-DAY_START_HOUR = 5.0
+DAY_STEPS = 72               # 72 x 10 min = 12 h (06:00 to 18:00)
+DAY_STEP_MINUTES = 10
+DAY_START_HOUR = 6.0
 G_PEAK_WM2 = 950.0
 T_AMB_BASE_C = 24.0
 T_AMB_SWING_C = 6.0
